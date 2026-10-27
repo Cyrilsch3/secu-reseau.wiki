@@ -16,6 +16,20 @@ Les personnes dans l'équipe sont :
 
 Les formats des mails se font de la manière suivante : premiere lettre du prenom, point, nom, @acme-be.example
 
+Dans le code source de la page d'accueil http://localhost:8080/blog.html, on voit une phrase cachée : _"TODO (KH) retirer avant prod : ancienne sauvegarde dans /interne-old/ . flag ACME{html_source_oublie}"_
+
+On peut donc accéder à cette page via l'url http://localhost:8080/interne-old/index.html
+
+<img width="895" height="377" alt="image" src="https://github.com/user-attachments/assets/a9b43ddd-f55c-46ca-9e46-61a0722a446f" />
+
+On voit ici un flag ACME{robots_cache_le_backup} ainsi que d'autres informations très utile comme le fait que le portail webmail et le VPN utilise le même couple identifiant/mot de passe que la session windows
+
+On découvre aussi une nouvelle personne qui est M. Vandenberghe, l'administrateur système.
+
+On à ensuite accès à une nouvelle page qui est la page d'accès au webmail : http://localhost:8080/webmail.html
+
+<img width="446" height="390" alt="image" src="https://github.com/user-attachments/assets/287fa727-640a-4e45-b7d1-afd4431b7db4" />
+
 D'après ce que l'on voit sur la page blog (http://localhost:8080/blog.html) : 
 
 _"Notre CEO Jean Lefevre representera ACME au salon EuroElec de Munich du 17 au 20 novembre. Il sera joignable uniquement par e-mail pendant cette periode."_
