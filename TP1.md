@@ -54,5 +54,52 @@ Un jeton de demo en base64 : QUNNRXtiYXNlNjRfZmFjaWxlX2FfbGlyZX0=
 
 **http://localhost:8080/files/rapport-2025.pdf** nous dit que le CA est en hausse, qu'un site e-commerce est en préparation et que le contact presse est  communication@acme-be.example
 
+**http://localhost:8080/files/siege.jpg** est une photo du siège de l'entreprise
+
+# Mission 3 — Les fichiers qui mentent 
+
+## Commande file :
+
+On obtient certaine info. On sait que certaine photo on été prise avec un iphone 13, que l'entreprise utilise Microsoft Word 2007+ et on obtient des description pour les photos.
+
+## Commande binwalk
+
+On sait que logo.png contient un fichier compressé qui s'appel secret.txt
+
+<img width="628" height="221" alt="image" src="https://github.com/user-attachments/assets/df355715-60e8-4fa4-b951-70f72a8cea25" />
+
+procedure-vpn.docx contient beaucoup de fichier compressé.
+
+## Commande unzip
+
+On extrait les fichier caché via dans logo.png et procedure-vpn.docx. On obtient de nouveau fichier et on peut enfin lire le fichier secret.txt qui contient un flag : "_Flag cache dans le fichier : ACME{binwalk_zip_planque}_"
+
+On voit aussi un nouveau flag dans word/document.xml qui se trouvait procedure-vpn.docx : "_Jeton de suivi : ACME{docx_chemin_interne}_"
+
+On à aussi le nom d'un user qui ne fait pas partie de l'équipe affichée sur le site web : C:\Users\m.vandenberghe
+
+## Commande base64 -d
+
+Permet de décoder la chaine en base64 trouvée à la mission 2.
+
+La commande est base64 -d QUNNRXtiYXNlNjRfZmFjaWxlX2FfbGlyZX0= ce qui nous donne ACME{base64_facile_a_lire} (n'a pas fonctionné pour moi donc j'ai utilisé un décodeur en ligne)
+
+<img width="834" height="488" alt="image" src="https://github.com/user-attachments/assets/3dfa8078-d9f7-47eb-8902-a9dc0eaa782a" />
+
+## Commande zbarimg
+
+Pour décoder des QR code.
+ 
+On décode l'image qr.png ce qui nous donne un nouveau flag : QR-Code:WIFI:S:ACME-Guest;T:WPA;P:ACME{qr_code_scanne}
+
+
+
+
+
+
+
+
+
+
 
 
