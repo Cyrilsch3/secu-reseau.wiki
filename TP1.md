@@ -106,6 +106,9 @@ Pour décoder des QR code.
  
 On décode l'image qr.png ce qui nous donne un nouveau flag : QR-Code:WIFI:S:ACME-Guest;T:WPA;P:ACME{qr_code_scanne}
 
+# Mission 4 — L'entreprise vue des sources publiques en ligne
+
+
 
 
 
