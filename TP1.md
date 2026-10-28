@@ -171,6 +171,15 @@ On remarque qu'un scan spiderfoot sur un nom de domaine est extrêmement révél
 * Décodage base64 : ACME{base64_facile_a_lire}
 * Dans QR code wifi : ACME{qr_code_scanne}
 
+# Mission 6 — Le phishing kit : SET en labo isolé
+
+La page http://localhost:8080/webmail.html  est cloné sur mon localhost 
+
+<img width="880" height="600" alt="image" src="https://github.com/user-attachments/assets/b24fb276-d2c7-4cec-a2c7-55f82c71845c" />
+
+Mon terminal set n'affiche malheureusement rien quand j'appuie sur "Se connecter"
+
+<img width="933" height="522" alt="image" src="https://github.com/user-attachments/assets/03940d66-086d-4b0c-8244-e76bd797e145" />
 
 
 
