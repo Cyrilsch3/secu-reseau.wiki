@@ -108,6 +108,30 @@ On décode l'image qr.png ce qui nous donne un nouveau flag : QR-Code:WIFI:S:ACM
 
 # Mission 4 — L'entreprise vue des sources publiques en ligne
 
+### Whois ephec.be
+
+ephec.be à été enregistré le lundi 19 janvier 1998 par le registar BELNET
+
+<img width="574" height="397" alt="image" src="https://github.com/user-attachments/assets/1f559564-e02a-402e-9f8a-845baa5fba19" />
+
+### dig ephec.be MX +short
+
+0 ephec-be.mail.protection.outlook.com.
+
+### dig ephec.be TXT +short
+
+<img width="621" height="177" alt="image" src="https://github.com/user-attachments/assets/56f1230c-057d-4072-8739-2b49f7e28a68" />
+
+On sait que l'ephec utilise Outlook et Adobe
+
+### Sous domaine intéressant de ephec.be sur le site https://crt.sh/?q=ephec.be
+
+* vpn.ephec.be
+* vpn-lln.ephec.be
+* mail.ephec.be
+* moodleadmin.ephec.be
+* devweb.ephec.be
+* old-inginious.ephec.be
 
 
 
