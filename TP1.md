@@ -30,6 +30,8 @@ On à ensuite accès à une nouvelle page qui est la page d'accès au webmail : 
 
 <img width="446" height="390" alt="image" src="https://github.com/user-attachments/assets/287fa727-640a-4e45-b7d1-afd4431b7db4" />
 
+Dans le code source de cette page, on voit que les identifiants et mots de passes sont transmis en clair et que HTTPS et MFA est prévu après la migration VPN.
+
 D'après ce que l'on voit sur la page blog (http://localhost:8080/blog.html) : 
 
 _"Notre CEO Jean Lefevre representera ACME au salon EuroElec de Munich du 17 au 20 novembre. Il sera joignable uniquement par e-mail pendant cette periode."_
@@ -88,7 +90,7 @@ procedure-vpn.docx contient beaucoup de fichier compressé.
 
 On extrait les fichier caché via dans logo.png et procedure-vpn.docx. On obtient de nouveau fichier et on peut enfin lire le fichier secret.txt qui contient un flag : "_Flag cache dans le fichier : ACME{binwalk_zip_planque}_"
 
-On voit aussi un nouveau flag dans word/document.xml qui se trouvait procedure-vpn.docx : "_Jeton de suivi : ACME{docx_chemin_interne}_"
+On voit aussi un nouveau flag dans word/document.xml qui se trouvait dans procedure-vpn.docx : "_Jeton de suivi : ACME{docx_chemin_interne}_"
 
 On à aussi le nom d'un user qui ne fait pas partie de l'équipe affichée sur le site web : C:\Users\m.vandenberghe
 
@@ -133,8 +135,41 @@ On sait que l'ephec utilise Outlook et Adobe
 * devweb.ephec.be
 * old-inginious.ephec.be
 
+### Scan spiderfoot
 
+On remarque qu'un scan spiderfoot sur un nom de domaine est extrêmement révélateur. Il permet de regrouper toute les informations trouvée dans la mission  4 via les divers outils, tout ça en un seul endroit.
 
+<img width="1171" height="578" alt="image" src="https://github.com/user-attachments/assets/5f8b22dc-da06-4e81-8b1c-dee5bb94c65c" />
+<img width="934" height="534" alt="image" src="https://github.com/user-attachments/assets/d9e4ab76-3f2b-44a7-8c04-14156be73e36" />
+
+# Mission 5 — Le profil de la cible (Synthèse)
+
+### Personnel de l'entreprise
+
+* Jean Lefevre - CEO - j.lefevre@acme-be.example
+* Sophie Maes - Responsable IT - s.maes@acme-be.example
+* Karim Haddad - Developpeur - k.haddad@acme-be.example
+* M. Vandenberghe - Administrateur système - m.vandenberghe@acme-be.example
+* Nadia Peeters - Service Comptabilité - factures@acme-be.example
+
+| Question du fraudeur | Votre réponse | Source |
+| :--- | :--- | :--- |
+| **Qui** dois-je convaincre de faire un virement ? | Nadia Peeters Qui gère le service comptabilité (factures@acme-be.example)|http://localhost:8080/contact.html |
+| Au **nom de qui** vais-je écrire ? | Jean Lefevre - CEO | http://localhost:8080/blog.html |
+| Quelle **adresse e-mail** vais-je imiter ? (déduite, pas publiée) | j.lefevre@acme-be.example | http://localhost:8080/blog.html |
+| **Quand** frapper ? | Du 17 au 20 novembre, quand le CEO sera absent et joignable uniquement par mail | http://localhost:8080/blog.html |
+| Quels **détails internes** rendront mon message crédible ? (au moins 2) | Parler de M. Vandenberghe qui n'est pas mentionné sur le site. Indiquer aussi qu'il a donner le feu vert pour modifier les id et mdp des sessions windows qui sont identique à l'authentification du VPN |http://localhost:8080/interne-old/index.html |
+| Par **quel portail** l'employé se connecte-t-il ? |Sur le webmail ACME |http://localhost:8080/webmail.html |
+
+### Récapitulatif des flags : 
+
+* Dans code source interne-old : ACME{html_source_oublie}
+* Dans oage interne-old : ACME{robots_cache_le_backup}
+* Sur la phot equipe-2024.jpg, sur le post-it : ACME{zoom_sur_le_post_it}
+* Dans fichier caché du logo : ACME{binwalk_zip_planque}
+* Dans document.xml : ACME{docx_chemin_interne}
+* Décodage base64 : ACME{base64_facile_a_lire}
+* Dans QR code wifi : ACME{qr_code_scanne}
 
 
 
