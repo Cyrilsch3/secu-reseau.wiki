@@ -58,21 +58,45 @@ Sur le serveur Web (172.21.0.10) : Le script par défaut a révélé Potentially
 
 Sur le serveur Redis (172.21.0.13) : Le script ciblé redis-info a retourné un bloc de données système complet. Ceci constitue une preuve de vulnérabilité majeure démontrant que la base de données est accessible sans aucune authentification.
 
-
 #  Mission 2 — Faire parler les services
 
-## 2a — Service SMB (172.22.0.13) : Fuite d'informations internes
-* **Preuve :** La commande `smbclient //172.22.0.13/public -U '%' -N` a permis de lire le fichier `policy.txt` révélant le compte de service `adminservice`. Ensuite, l'accès au partage `staff` avec un compte standard a permis de lire le fichier `staff_roster.txt`, qui indique précisément où est stocké le mot de passe de ce compte de sauvegarde (table MySQL `system_config`).
-* **Condition d'accès :** Accès anonyme (invité) pour le partage public, et accès authentifié légitime (compte fourni `jdoe`) pour le partage staff.
-* **Risque :** Fuite d'informations critiques d'infrastructure (Credential Access / Discovery). Un simple employé ou un visiteur peut cartographier l'infrastructure technique et préparer une attaque ciblée.
-* **Recommandation :** Appliquer une politique stricte sur la classification des documents. Ne jamais écrire l'emplacement des mots de passe dans des fichiers textes ou mémos accessibles aux utilisateurs standards.
+## 2a — Service SMB (172.22.0.13) : Fuite d'informations
+* **Preuve :** `smbclient` montre que l'invité lit `policy.txt` (révélant le compte `adminservice`) et l'utilisateur `jdoe` lit `staff_roster.txt` (indiquant l'emplacement d'un mot de passe dans MySQL).
 
-## 2b — Service MySQL (172.22.0.12) : Stockage de secret en clair et données RH
-* **Preuve :** La requête `SELECT * FROM system_config;` sur la base `employees` a permis d'extraire en clair le mot de passe de sauvegarde : `BaK-2024-c0ld!`. De plus, la requête `SELECT * FROM salaries;` a exposé des données métier très sensibles (salaires annuels et coordonnées bancaires IBAN des employés).
-* **Condition d'accès :** Authentification réussie avec le compte d'administration fourni (`root`). *Note : cela prouve la mauvaise pratique de stockage, mais ne démontre pas qu'un invité non authentifié pourrait lire ces tables depuis le réseau.*
-* **Risque :** Si la base de données est compromise, l'attaquant obtient directement un mot de passe valide pour un autre service critique (mouvement latéral potentiel vers le serveur de sauvegarde) et accède à des données hautement confidentielles (fuite de données personnelles et financières).
-* **Recommandation :** Ne jamais stocker de mots de passe en clair dans une base de données. Utiliser un algorithme de hachage fort (ex: Argon2 ou bcrypt) avec un sel, ou déléguer la gestion des secrets d'infrastructure à un outil dédié (Vault). Séparer les bases de données RH des configurations techniques.
+* **Condition :** Accès invité (partage public) et compte fourni (partage staff).
+* **Risque :** Découverte de l'infrastructure (Reconnaissance) facilitant une attaque ciblée.
+* **Recommandation :** Restreindre l'accès aux documents internes et ne jamais documenter l'emplacement des secrets.
 
+## 2b — Service MySQL (172.22.0.12) : Secret en clair et données RH
+* **Preuve :** La table `system_config` contient le mot de passe `BaK-2024-c0ld!` en clair. La table `salaries` expose les salaires et IBAN des employés.
+* **Condition :** Accès administrateur (`root`) fourni.
+* **Risque :** Fuite de données critiques et compromission d'autres services (Credential Access).
+* **Recommandation :** Hacher les mots de passe (ex: bcrypt) et isoler les bases de données RH des configurations techniques.
+
+### 2c — Service SNMP (172.22.0.14) : Profilage matériel
+* **Preuve :** `snmpwalk` révèle la version exacte de l'OS (`Cisco IOS 15.7(3)M3`) et le contact (`noc@enum.lab`).
+* **Condition :** Secret partagé trivial (community `public`).
+* **Risque :** Ciblage de vulnérabilités (CVE) spécifiques à l'OS et ingénierie sociale (Discovery).
+* **Recommandation :** Modifier la community `public`, filtrer les IP de management (ACL) et migrer vers SNMPv3 pour le chiffrement.
+
+### 2d — Analyse de traces réseau (tshark)
+* **Preuve :** La lecture du fichier PCAP prouve que la *community* SNMP (`public`) transite en texte clair sur le réseau. Le balayage TCP furtif (port 445) est également visible.
+* **Condition :** Pouvoir écouter le trafic sur le segment réseau (accès direct ou interception passive).
+* **Risque :** Vol de secrets d'authentification (Credential Access). Un observateur qui n'a pas vu le terminal peut lire le mot de passe simplement en écoutant le réseau.
+* **Recommandation :** Rallonger le mot de passe est inutile sans chiffrement. Il est impératif de migrer vers SNMPv3 pour chiffrer les échanges. *(Note : Le PCAP montre les paquets, mais ne permet pas de prouver qu'un IDS a déclenché une alerte).*
+
+# Mission 3 — Une version, une CVE, une preuve
+
+## Exploitation de la CVE-2021-41773 (Apache HTTP Server 2.4.49)
+* **Preuve :** L'envoi d'une requête HTTP modifiée via `curl --path-as-is` ciblant le répertoire `/icons/` avec l'encodage `.%2e` a permis de réaliser un saut de répertoire (Path Traversal) et d'afficher le contenu du fichier système `/etc/passwd`.
+* **Condition :** Le serveur doit exécuter la version vulnérable d'Apache (2.4.49). Le répertoire ciblé (ici `/icons/`) doit exister sous forme d'Alias et posséder la directive `Require all granted`.
+* **Risque :** Accès non autorisé aux fichiers du système d'exploitation (Local File Inclusion / Path Traversal). Un attaquant peut lire des fichiers de configuration, des mots de passe hachés (comme `/etc/shadow` sous certaines conditions) ou le code source de l'application.
+* **Recommandation :** Mettre à jour le serveur Apache vers une version corrigée (2.4.51 ou supérieure) et s'assurer que la directive `Require all denied` est appliquée par défaut sur le système de fichiers pour appliquer le principe de moindre privilège.
+
+# Mission 4 — Extension : Backdoor vsftpd 2.3.4
+* **Différence avec la Mission 3 :** La faille Apache (Path Traversal) de la M3 limitait l'attaquant à la **lecture de fichiers** avec les droits restreints du serveur web. La backdoor vsftpd de la M4 offre un **shell interactif complet** avec les privilèges administrateur (`root`), c'est-à-dire l'exécution de commandes arbitraires.
+* **Risque et Impact :** L'accès root total permet de prendre le contrôle absolu de la machine : installation de malwares/ransomwares, effacement des traces (logs), vol de secrets, et utilisation de la machine compromise comme point de rebond (mouvement latéral) pour attaquer le reste du réseau interne.
+* **Protection ciblée :** Cette faille historique provient d'un code source légitime ayant été discrètement compromis. La vérification de l'intégrité des paquets (contrôle des signatures ou des empreintes cryptographiques comme le SHA-256) avant installation aurait empêché son déploiement. Sur le plan réseau, un pare-feu bloquant les connexions entrantes sur des ports non standard (comme le 6200 ouvert par la backdoor) aurait bloqué l'accès au shell.
 
 
 
