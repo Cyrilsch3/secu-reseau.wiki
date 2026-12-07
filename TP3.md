@@ -1,5 +1,7 @@
 # TP3 — Attaques Réseau et Contre-mesures (SEED Labs)
 
+Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
+
 Ce dépôt présente les résultats, observations et analyses techniques des trois travaux pratiques réalisés dans un environnement isolé Docker (`10.9.0.0/24`) sur Kali Linux.
 
 ---
