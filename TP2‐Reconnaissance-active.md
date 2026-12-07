@@ -1,4 +1,7 @@
 # Mission 1 — Cartographier et justifier ses observations
+
+Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
+
 ## 1a — Qui répond ?
 
 **sudo nmap -sn 172.21.0.0/24**
