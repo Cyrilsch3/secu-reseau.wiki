@@ -1,5 +1,7 @@
 # TP5 — Sécurité web : contrôle d'accès et authentification
 
+Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
+
 ## Mission 1 : Regarder le panier d'un autre client (IDOR)
 
 Modification de la valeur numérique `bid` dans le *Session Storage* du navigateur pour accéder au panier d'un autre utilisateur sans autorisation.
