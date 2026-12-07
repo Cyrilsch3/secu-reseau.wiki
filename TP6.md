@@ -1,5 +1,7 @@
 # TP6 — Exploitation et post-exploitation : entrer, pivoter, monter root
 
+Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
+
 ## Mission 0 : Identification du service exposé
 
 Le scan ciblé avec `nmap` sur `172.23.0.10` révèle deux ports ouverts : la console d'administration web (`8161`) et le protocole OpenWire (`61616`). L'accès à la console web confirme qu'il s'agit d'**Apache ActiveMQ 5.17.3**.
