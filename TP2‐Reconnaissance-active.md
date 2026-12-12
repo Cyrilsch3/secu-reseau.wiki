@@ -68,7 +68,7 @@ Sur le serveur Redis (172.21.0.13) : Le script ciblé redis-info a retourné un 
 
 * **Condition :** Accès invité (partage public) et compte fourni (partage staff).
 * **Risque :** Découverte de l'infrastructure (Reconnaissance) facilitant une attaque ciblée.
-* **Recommandation :** Restreindre l'accès aux documents internes et ne jamais documenter l'emplacement des secrets.
+* **Recommandation :** Utiliser gestionnaire de secret et pas l'afficher en clair en DB
 
 ## 2b — Service MySQL (172.22.0.12) : Secret en clair et données RH
 * **Preuve :** La table `system_config` contient le mot de passe `BaK-2024-c0ld!` en clair. La table `salaries` expose les salaires et IBAN des employés.
