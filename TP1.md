@@ -109,7 +109,7 @@ Clonage local du portail `http://localhost:8080/webmail.html` via **Social-Engin
 
 *(Note technique : dans la capture ci-dessus, SET n'affiche pas encore les identifiants car l'IP d'écoute ou la redirection `HARVESTER_REDIRECT` dans `/etc/setoolkit/set.config` intercepte le POST différemment selon la cible locale).*
 
-### Points clés à retenir pour l'examen (Mission 6) :
+### Questions (Mission 6) :
 * **Ce qui trahit la fausse page :** L'URL dans la barre d'adresse du navigateur (`http://127.0.0.1` au lieu du vrai domaine/port de l'entreprise) et l'absence de certificat HTTPS valide.
 * **Pourquoi la MFA protège :** Même si l'attaquant récupère le couple identifiant/mot de passe sur sa fausse page, il ne peut pas se connecter sans le second facteur temporaire (application TOTP ou clé matérielle).
 * **Pourquoi un gestionnaire de mots de passe protège :** Il vérifie automatiquement le domaine exact avant de remplir les champs ; sur un faux domaine, l'auto-remplissage ne se déclenche pas, ce qui alerte immédiatement l'utilisateur.
