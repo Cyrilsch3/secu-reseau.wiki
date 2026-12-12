@@ -2,8 +2,6 @@
 
 Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
 
-Nom / identifiant : **Schweicher Cyril / HE134050**
-
 Date : **14 Novembre 2026**
 
 Position d'observation : Kali, hôte des deux réseaux Docker du labo.
