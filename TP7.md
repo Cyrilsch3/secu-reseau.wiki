@@ -1,5 +1,7 @@
 # TP7 — Défendre : détection réseau et matrice MITRE D3FEND
 
+Note : Les manipulations techniques, captures d'écran et analyses ont été réalisées par mes soins ; Gemini a été utilisé uniquement comme aide à la structuration et à la mise en forme rédactionnelle de ce rapport.(Excepté au moment ou ça coinçait, utilisé dans un but de troubleshooting).
+
 ## Exercice 1 — Analyse d'une capture réseau
 
 ### Quelles machines se parlent ? Laquelle a commencé ?
