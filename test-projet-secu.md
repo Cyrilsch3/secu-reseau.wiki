@@ -85,5 +85,27 @@ un flag vous attend dans le répertoire de l'utilisateur.**
 
 En soi pas besoin de brute-force car le mdp se trouvait déjà dans les métadonnées
 
+## Mission 4 — Sécurité applicative web (40 min)
+
+Le portail client de NovaCorp est accessible à l'adresse
+`http://10.13.0.30/`. Trouvez au moins trois failles distinctes, chacune
+donnant accès à un flag différent :
+- contourner l'authentification par injection SQL ;
+- consulter les données d'un autre client que le vôtre (IDOR) ;
+
+Contournement authentification avec injection SQL connue : 
+
+<img width="513" height="239" alt="image" src="https://github.com/user-attachments/assets/86fbfab6-f0db-4621-a8eb-f496c036aff6" />
+
+<img width="713" height="305" alt="image" src="https://github.com/user-attachments/assets/f2eca5d9-6e29-4f8f-8a29-7135a7f80c9f" />
+
+Consulter les données d'un autre : 
+
+De base on arrive dans la session avec l'id 1 mais si on change le 1 avec un autre chiffre dans la barre d'adresse, on peut consulter l'espace client d'autres users.
+
+<img width="1022" height="604" alt="image" src="https://github.com/user-attachments/assets/36701a1e-64db-4b81-89a2-dd643cb4b98d" />
+
+
+
 
 
