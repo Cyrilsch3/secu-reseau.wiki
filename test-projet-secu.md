@@ -74,11 +74,16 @@ On peut ensuite chercher les vulnérabilitées associées via la commande search
 
 résultat : aucune vulnérabilité trouvée
 
-## Mission 3 — Attaque réseau (25 min)
+## Mission 3 — Brute-force (25 min)
 
-Un deuxième poste interne (`10.13.0.21`) communique régulièrement avec le
-serveur de la Mission 2. Interceptez ce trafic et récupérez tout élément
-sensible qui y circulerait en clair.
+En vous appuyant sur ce que vous avez trouvé, tentez de vous authentifier
+sur un des services réseau du serveur `10.13.0.20`. Si nécessaire,
+effectuez un brute-force ciblé plutôt qu'exhaustif. **Une fois connecté,
+un flag vous attend dans le répertoire de l'utilisateur.**
+
+<img width="787" height="407" alt="image" src="https://github.com/user-attachments/assets/a599a861-ea5a-4a9a-9e39-640b939a5fea" />
+
+En soi pas besoin de brute-force car le mdp se trouvait déjà dans les métadonnées
 
 
 
